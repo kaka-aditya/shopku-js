@@ -1,0 +1,88 @@
+/* ShopKu — tampilan sederhana & polos: datar, tanpa bayangan,
+   sudut hampir siku, pemisah garis tipis, satu aksen hijau tua. */
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:-apple-system, "Segoe UI", Roboto, Arial, sans-serif; background:#fafafa; color:#222; }
+.mono { font-family:ui-monospace, "Cascadia Mono", Consolas, monospace; }
+.hidden { display:none !important; }
+.muted { color:#777; font-size:13px; }
+.err { color:#b02a37; font-size:14px; margin-top:8px; }
+.ok { color:#14532d; font-size:14px; margin-top:8px; }
+
+/* Topbar (publik) */
+.topbar { display:flex; justify-content:space-between; align-items:center; padding:14px 28px; border-bottom:1px solid #e3e3e3; background:#fff; }
+.topbar .brand { font-weight:700; font-size:20px; color:#14532d; }
+.topbar nav a { color:#333; text-decoration:none; margin-left:18px; font-size:15px; }
+.topbar nav a:hover { color:#14532d; text-decoration:underline; }
+
+.container { max-width:1080px; margin:0 auto; padding:28px 20px; }
+.container.narrow { max-width:560px; }
+h1 { font-size:26px; font-weight:600; margin-bottom:16px; }
+h2 { font-size:19px; font-weight:600; margin-bottom:12px; }
+h3 { font-size:16px; font-weight:600; margin-bottom:10px; }
+
+.searchbar { display:flex; gap:8px; margin-bottom:20px; }
+.searchbar input[type=text] { flex:2; }
+input, select, textarea { padding:9px 10px; border:1px solid #cfcfcf; border-radius:3px; font-size:14px; background:#fff; width:100%; }
+.searchbar select { flex:1; width:auto; }
+.searchbar input { width:auto; }
+
+.btn { display:inline-block; padding:9px 16px; border:1px solid #222; border-radius:3px; background:#fff; color:#222; font-size:14px; cursor:pointer; text-decoration:none; }
+.btn:hover { background:#f0f0f0; }
+.btn-dark { background:#222; color:#fff; }
+.btn-dark:hover { background:#000; }
+.btn-green { background:#14532d; border-color:#14532d; color:#fff; }
+.btn-green:hover { background:#0e3d21; }
+.btn-sm { padding:5px 10px; font-size:13px; }
+.btn-danger { border-color:#b02a37; color:#b02a37; }
+.w100 { width:100%; }
+
+.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:14px; }
+.pcard { background:#fff; border:1px solid #e3e3e3; border-radius:4px; padding:16px; }
+.pcard .cat { display:inline-block; font-size:11px; color:#555; border:1px solid #ddd; border-radius:3px; padding:1px 6px; margin-bottom:8px; }
+.pcard h3 { margin-bottom:6px; }
+.pcard p { font-size:13px; color:#555; margin-bottom:8px; }
+.pcard .price { color:#14532d; font-weight:700; margin-bottom:6px; }
+.pcard .stock { font-size:12px; color:#777; margin-bottom:10px; }
+.pcard .addrow { display:flex; gap:6px; }
+.pcard .addrow input { width:64px; }
+
+.panel { background:#fff; border:1px solid #e3e3e3; border-radius:4px; padding:18px; margin-bottom:18px; }
+.form label { display:block; font-size:14px; margin:12px 0 5px; }
+.form label:first-child { margin-top:0; }
+
+.table { width:100%; border-collapse:collapse; font-size:14px; }
+.table th, .table td { text-align:left; padding:9px 8px; border-bottom:1px solid #eee; vertical-align:top; }
+.table th { color:#555; font-weight:600; }
+.dot { display:inline-block; width:8px; height:8px; border-radius:50%; margin-right:6px; }
+.dot.pending { background:#d9a400; } .dot.paid { background:#14532d; }
+.dot.processing { background:#666; } .dot.shipped { background:#0d6efd; }
+.dot.completed { background:#14532d; } .dot.cancelled { background:#b02a37; }
+.perm { display:inline-block; border:1px solid #14532d; color:#14532d; font-size:12px; padding:2px 8px; border-radius:3px; margin:0 4px 6px 0; font-family:ui-monospace, Consolas, monospace; }
+
+/* Layout aplikasi (sudah login) */
+.app { display:flex; min-height:100vh; }
+.sidebar { width:210px; background:#fff; border-right:1px solid #e3e3e3; padding:18px 0; flex-shrink:0; display:flex; flex-direction:column; }
+.sidebar .brand { font-size:20px; font-weight:700; color:#14532d; padding:0 18px 14px; border-bottom:1px solid #eee; }
+.sidebar nav { padding-top:10px; flex:1; }
+.sidebar nav a { display:block; color:#333; text-decoration:none; padding:9px 18px; font-size:14.5px; }
+.sidebar nav a:hover { background:#f4f4f4; }
+.sidebar nav a.active { color:#14532d; font-weight:600; border-left:3px solid #14532d; padding-left:15px; }
+.userbox { padding:14px 18px; border-top:1px solid #eee; font-size:14px; }
+.userbox a { color:#b02a37; font-size:13px; }
+.main { flex:1; padding:26px 30px; max-width:1100px; }
+.main h1 { margin-bottom:4px; }
+.main .sub { color:#666; font-size:14px; margin-bottom:20px; }
+
+.stats { display:flex; border:1px solid #e3e3e3; background:#fff; border-radius:4px; margin-bottom:20px; flex-wrap:wrap; }
+.stat { flex:1; min-width:150px; padding:16px 18px; border-right:1px solid #eee; }
+.stat:last-child { border-right:none; }
+.stat .label { font-size:13px; color:#666; margin-bottom:6px; }
+.stat .value { font-size:24px; font-weight:600; font-family:ui-monospace, Consolas, monospace; }
+.toolbar { display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; gap:10px; flex-wrap:wrap; }
+.toolbar input[type=text] { max-width:260px; }
+.footer { text-align:center; color:#888; font-size:13px; padding:18px 0 26px; }
+@media (max-width:760px) {
+  .app { flex-direction:column; }
+  .sidebar { width:100%; border-right:none; border-bottom:1px solid #e3e3e3; }
+  .main { padding:20px 16px; }
+}

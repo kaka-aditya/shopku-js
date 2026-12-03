@@ -1,0 +1,21 @@
+{
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cookie-parser": "^1.4.6",
+    "dotenv": "^16.4.5",
+    "express": "^5.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "mysql2": "^3.11.0"
+  },
+  "description": "ShopKu \u2014 Sistem Informasi Penjualan Online (JavaScript / Node.js + Express + MySQL)",
+  "engines": {
+    "node": ">=18"
+  },
+  "main": "server.js",
+  "name": "shopku",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js"
+  },
+  "version": "1.0.0"
+}

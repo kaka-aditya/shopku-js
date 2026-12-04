@@ -9,6 +9,7 @@ const pool = mysql.createPool({
   database: process.env.DB_NAME || 'shopku_db',
   user: process.env.DB_USER || 'root',
   password: process.env.DB_PASS || '',
+  ssl: process.env.DB_SSL === 'true' ? { rejectUnauthorized: false } : undefined,
   waitForConnections: true,
   connectionLimit: 5,
   charset: 'utf8mb4',

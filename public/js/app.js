@@ -164,15 +164,15 @@ async function viewDashboard(main) {
     <div class="stat"><div class="label">${STAT_LABELS[k] || k}</div>
     <div class="value">${MONEY_KEYS.includes(k) ? rupiah(v) : Number(v).toLocaleString('id-ID')}</div></div>`).join('');
   const ordersHtml = d.recentOrders.length ? `<div class="panel"><h2>Pesanan Terbaru</h2>
-    <table class="table"><tr><th>No. Pesanan</th><th>Customer</th><th>Total</th><th>Status</th></tr>
+    <div class="tablewrap"><table class="table"><tr><th>No. Pesanan</th><th>Customer</th><th>Total</th><th>Status</th></tr>
     ${d.recentOrders.map(o => `<tr><td class="mono">${esc(o.order_number)}</td><td>${esc(o.customer_name)}</td><td>${rupiah(o.grand_total)}</td><td><span class="dot ${esc(o.status)}"></span>${esc(o.status)}</td></tr>`).join('')}
-    </table></div>` : '';
+    </table></div></div>` : '';
   const topHtml = d.topProducts && d.topProducts.length ? `<div class="panel"><h2>Produk Terlaris</h2>
-    <table class="table"><tr><th>Produk</th><th>Terjual</th><th>Omzet</th></tr>
-    ${d.topProducts.map(t => `<tr><td>${esc(t.product_name)}</td><td>${t.terjual}</td><td>${rupiah(t.omzet)}</td></tr>`).join('')}</table></div>` : '';
+    <div class="tablewrap"><table class="table"><tr><th>Produk</th><th>Terjual</th><th>Omzet</th></tr>
+    ${d.topProducts.map(t => `<tr><td>${esc(t.product_name)}</td><td>${t.terjual}</td><td>${rupiah(t.omzet)}</td></tr>`).join('')}</table></div></div>` : '';
   const lowHtml = d.lowStock && d.lowStock.length ? `<div class="panel"><h2>Stok Menipis</h2>
-    <table class="table"><tr><th>Produk</th><th>Stok</th></tr>
-    ${d.lowStock.map(t => `<tr><td>${esc(t.name)}</td><td>${t.stock}</td></tr>`).join('')}</table></div>` : '';
+    <div class="tablewrap"><table class="table"><tr><th>Produk</th><th>Stok</th></tr>
+    ${d.lowStock.map(t => `<tr><td>${esc(t.name)}</td><td>${t.stock}</td></tr>`).join('')}</table></div></div>` : '';
   main.innerHTML = `
     <h1>Dashboard</h1>
     <p class="sub">Halo, <b>${esc(d.user.name)}</b> — Role: ${esc(d.user.roles.join(', '))}</p>
@@ -197,13 +197,13 @@ async function viewKatalog(main) {
 async function viewCart(main) {
   const c = await api('/api/cart');
   main.innerHTML = `<h1>Keranjang Belanja</h1><p class="sub">Keranjang tersimpan di database (carts + cart_items).</p>
-    <div class="panel"><table class="table"><tr><th>Produk</th><th>Harga</th><th>Qty</th><th>Subtotal</th><th>Aksi</th></tr>
+    <div class="panel"><div class="tablewrap"><table class="table"><tr><th>Produk</th><th>Harga</th><th>Qty</th><th>Subtotal</th><th>Aksi</th></tr>
     ${c.items.map(i => `<tr><td>${esc(i.name)}</td><td>${rupiah(i.price)}</td>
       <td><input type="number" value="${i.quantity}" min="1" style="width:70px" id="cartqty-${i.id}"></td>
       <td>${rupiah(i.price * i.quantity)}</td>
       <td><button class="btn btn-sm" onclick="updateCart(${i.id})">Update</button>
       <button class="btn btn-sm btn-danger" onclick="removeCart(${i.id})">Hapus</button></td></tr>`).join('')}
-    </table>
+    </table></div>
     <p style="margin-top:12px"><b>Total: ${rupiah(c.total)}</b></p>
     ${c.items.length ? '<button class="btn btn-green" onclick="showView(\'checkout\')">Checkout</button>' : '<p class="muted">Keranjang kosong.</p>'}
     </div>`;
@@ -255,12 +255,12 @@ async function viewCheckout(main) {
 async function viewOrders(main) {
   const rows = await api('/api/orders');
   main.innerHTML = `<h1>Pesanan</h1><p class="sub">${me.roles.includes('admin') ? 'Semua pesanan.' : me.roles.includes('seller') ? 'Pesanan yang memuat produk Anda.' : 'Pesanan Anda.'}</p>
-    <div class="panel"><table class="table"><tr><th>No. Pesanan</th><th>Customer</th><th>Total</th><th>Status</th><th>Pembayaran</th><th>Aksi</th></tr>
+    <div class="panel"><div class="tablewrap"><table class="table"><tr><th>No. Pesanan</th><th>Customer</th><th>Total</th><th>Status</th><th>Pembayaran</th><th>Aksi</th></tr>
     ${rows.map(o => `<tr><td class="mono">${esc(o.order_number)}</td><td>${esc(o.customer_name)}</td><td>${rupiah(o.grand_total)}</td>
       <td><span class="dot ${esc(o.status)}"></span>${esc(o.status)}</td><td>${esc(o.payment_status)}</td>
       <td><button class="btn btn-sm" onclick="showView('orderDetail', ${o.id})">Detail</button>
       ${me.permissions.includes('orders.delete') ? `<button class="btn btn-sm btn-danger" onclick="deleteOrder(${o.id})">Hapus</button>` : ''}</td></tr>`).join('')}
-    </table></div>`;
+    </table></div></div>`;
 }
 async function deleteOrder(id) {
   if (!confirm('Hapus pesanan ini?')) return;
@@ -271,9 +271,9 @@ async function viewOrderDetail(main, id) {
   const o = await api('/api/orders/' + id);
   const canUpdate = me.permissions.includes('orders.update_status');
   main.innerHTML = `<h1>Detail Pesanan</h1><p class="sub mono">${esc(o.order_number)}</p>
-    <div class="panel"><table class="table"><tr><th>Produk</th><th>Harga</th><th>Qty</th><th>Subtotal</th></tr>
+    <div class="panel"><div class="tablewrap"><table class="table"><tr><th>Produk</th><th>Harga</th><th>Qty</th><th>Subtotal</th></tr>
     ${o.items.map(i => `<tr><td>${esc(i.product_name)}</td><td>${rupiah(i.price)}</td><td>${i.quantity}</td><td>${rupiah(i.subtotal)}</td></tr>`).join('')}
-    </table>
+    </table></div>
     <p style="margin-top:10px">Subtotal: ${rupiah(o.total_amount)}<br>Diskon promo: −${rupiah(o.discount_amount)}<br>Ongkir: ${rupiah(o.shipping_cost)}<br><b>Total bayar: ${rupiah(o.grand_total)}</b></p></div>
     <div class="panel"><h2>Status</h2>
       <p>Status pesanan: <span class="dot ${esc(o.status)}"></span>${esc(o.status)}<br>
@@ -321,11 +321,11 @@ async function viewProducts(main) {
         <div style="margin-top:12px"><button class="btn btn-green" type="submit">Simpan</button></div>
         <p class="err" id="pfError"></p>
       </form></div>
-    <div class="panel"><table class="table"><tr><th>Nama</th><th>Kategori</th><th>Harga</th><th>Stok</th><th>Aktif</th><th>Aksi</th></tr>
+    <div class="panel"><div class="tablewrap"><table class="table"><tr><th>Nama</th><th>Kategori</th><th>Harga</th><th>Stok</th><th>Aktif</th><th>Aksi</th></tr>
     ${rows.map(p => `<tr><td>${esc(p.name)}</td><td>${esc(p.category_name || '-')}</td><td>${rupiah(p.price)}</td><td>${p.stock}</td><td>${p.is_active ? 'Ya' : 'Tidak'}</td>
       <td><button class="btn btn-sm" onclick='editProduct(${JSON.stringify(p).replace(/'/g, "&#39;")})'>Ubah</button>
       <button class="btn btn-sm btn-danger" onclick="deleteProduct(${p.id})">Hapus</button></td></tr>`).join('')}
-    </table></div>`;
+    </table></div></div>`;
   $('#btnAddProduct').addEventListener('click', () => { $('#productFormPanel').classList.remove('hidden'); $('#pfTitle').textContent = 'Tambah Produk'; $('#productForm').reset(); $('#pfId').value = ''; $('#pfActive').checked = true; });
   $('#productForm').addEventListener('submit', async e => {
     e.preventDefault();
@@ -361,10 +361,10 @@ async function viewCategories(main) {
       <label>Deskripsi</label><textarea id="cfDesc"></textarea>
       <div style="margin-top:12px"><button class="btn btn-green" type="submit">Simpan</button></div>
       <p class="err" id="cfError"></p></form></div>` : ''}
-    <div class="panel"><table class="table"><tr><th>Nama</th><th>Slug</th><th>Deskripsi</th>${canWrite ? '<th>Aksi</th>' : ''}</tr>
+    <div class="panel"><div class="tablewrap"><table class="table"><tr><th>Nama</th><th>Slug</th><th>Deskripsi</th>${canWrite ? '<th>Aksi</th>' : ''}</tr>
     ${rows.map(c => `<tr><td>${esc(c.name)}</td><td class="mono">${esc(c.slug)}</td><td>${esc(c.description || '')}</td>
       ${canWrite ? `<td><button class="btn btn-sm btn-danger" onclick="deleteCategory(${c.id})">Hapus</button></td>` : ''}</tr>`).join('')}
-    </table></div>`;
+    </table></div></div>`;
   if (canWrite) $('#catForm').addEventListener('submit', async e => {
     e.preventDefault();
     try {
@@ -392,10 +392,10 @@ async function viewUsers(main) {
         <label>Role</label><select id="ufRole"><option>customer</option><option>seller</option><option>admin</option></select>
         <div style="margin-top:12px"><button class="btn btn-green" type="submit">Simpan</button></div>
         <p class="err" id="ufError"></p></form></div>
-    <div class="panel"><table class="table"><tr><th>Nama</th><th>Email</th><th>Role</th><th>Aktif</th><th>Aksi</th></tr>
+    <div class="panel"><div class="tablewrap"><table class="table"><tr><th>Nama</th><th>Email</th><th>Role</th><th>Aktif</th><th>Aksi</th></tr>
     ${rows.map(u => `<tr><td>${esc(u.name)}</td><td class="mono">${esc(u.email)}</td><td>${esc(u.roles || '')}</td><td>${u.is_active ? 'Ya' : 'Tidak'}</td>
       <td><button class="btn btn-sm btn-danger" onclick="deleteUser(${u.id})">Hapus</button></td></tr>`).join('')}
-    </table></div>`;
+    </table></div></div>`;
   $('#btnAddUser').addEventListener('click', () => $('#userFormPanel').classList.remove('hidden'));
   $('#userForm').addEventListener('submit', async e => {
     e.preventDefault();
@@ -427,12 +427,12 @@ async function viewPromos(main) {
       <label>Maksimal Potongan (kosongkan bila tanpa batas)</label><input id="prMax" type="number" min="0">
       <div style="margin-top:12px"><button class="btn btn-green" type="submit">Simpan</button></div>
       <p class="err" id="prError"></p></form></div>` : ''}
-    <div class="panel"><table class="table"><tr><th>Kode</th><th>Nama</th><th>Potongan</th><th>Min. Belanja</th><th>Aktif</th>${canWrite ? '<th>Aksi</th>' : ''}</tr>
+    <div class="panel"><div class="tablewrap"><table class="table"><tr><th>Kode</th><th>Nama</th><th>Potongan</th><th>Min. Belanja</th><th>Aktif</th>${canWrite ? '<th>Aksi</th>' : ''}</tr>
     ${rows.map(p => `<tr><td class="mono">${esc(p.code)}</td><td>${esc(p.name)}</td>
       <td>${p.discount_type === 'percentage' ? p.discount_value + '%' : rupiah(p.discount_value)}</td>
       <td>${rupiah(p.min_purchase)}</td><td>${p.is_active ? 'Ya' : 'Tidak'}</td>
       ${canWrite ? `<td><button class="btn btn-sm btn-danger" onclick="deletePromo(${p.id})">Hapus</button></td>` : ''}</tr>`).join('')}
-    </table></div>`;
+    </table></div></div>`;
   if (canWrite) {
     $('#btnAddPromo').addEventListener('click', () => $('#promoFormPanel').classList.remove('hidden'));
     $('#promoForm').addEventListener('submit', async e => {
@@ -463,8 +463,8 @@ async function viewReports(main) {
     const r = await api(`/api/reports?from=${$('#repFrom').value}&to=${$('#repTo').value}`);
     $('#repResult').innerHTML = `<p>Total penjualan: <b>${rupiah(r.totalPenjualan)}</b> dari ${r.jumlahPesanan} pesanan.</p>
       <h3 style="margin-top:14px">Produk Terlaris</h3>
-      <table class="table"><tr><th>Produk</th><th>Terjual</th><th>Omzet</th></tr>
-      ${r.produkTerlaris.map(t => `<tr><td>${esc(t.product_name)}</td><td>${t.terjual}</td><td>${rupiah(t.omzet)}</td></tr>`).join('')}</table>`;
+      <div class="tablewrap"><table class="table"><tr><th>Produk</th><th>Terjual</th><th>Omzet</th></tr>
+      ${r.produkTerlaris.map(t => `<tr><td>${esc(t.product_name)}</td><td>${t.terjual}</td><td>${rupiah(t.omzet)}</td></tr>`).join('')}</table></div>`;
   };
   $('#repForm').addEventListener('submit', e => { e.preventDefault(); load(); });
   load();

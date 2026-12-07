@@ -47,6 +47,7 @@ input, select, textarea { padding:9px 10px; border:1px solid #cfcfcf; border-rad
 .pcard .addrow input { width:64px; }
 
 .panel { background:#fff; border:1px solid #e3e3e3; border-radius:4px; padding:18px; margin-bottom:18px; }
+.form { max-width:640px; }
 .form label { display:block; font-size:14px; margin:12px 0 5px; }
 .form label:first-child { margin-top:0; }
 .form .btn { margin-top:16px; }
@@ -73,7 +74,7 @@ input, select, textarea { padding:9px 10px; border:1px solid #cfcfcf; border-rad
 .sidebar nav a.active { color:#14532d; font-weight:600; border-left:3px solid #14532d; padding-left:15px; }
 .userbox { padding:14px 18px; border-top:1px solid #eee; font-size:14px; }
 .userbox a { color:#b02a37; font-size:13px; }
-.main { flex:1; padding:26px 30px; max-width:1100px; }
+.main { flex:1; min-width:0; padding:26px 30px; }
 .main h1 { margin-bottom:4px; }
 .main .sub { color:#666; font-size:14px; margin-bottom:20px; }
 
@@ -85,6 +86,11 @@ input, select, textarea { padding:9px 10px; border:1px solid #cfcfcf; border-rad
 .toolbar { display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; gap:10px; flex-wrap:wrap; }
 .toolbar input[type=text] { max-width:260px; }
 .footer { text-align:center; color:#888; font-size:13px; padding:18px 0 26px; }
+@media (max-width:1100px) {
+  .sidebar { width:180px; }
+  .main { padding:22px 20px; }
+  .grid { grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); }
+}
 @media (max-width:760px) {
   .app { flex-direction:column; }
   .sidebar { width:100%; border-right:none; border-bottom:1px solid #e3e3e3; }
@@ -98,4 +104,5 @@ input, select, textarea { padding:9px 10px; border:1px solid #cfcfcf; border-rad
   .searchbar { flex-direction:column; align-items:stretch; }
   .searchbar input, .searchbar select { width:100%; flex:none; }
   .stat { min-width:130px; }
+  .form { max-width:none; }
 }

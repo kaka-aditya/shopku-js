@@ -2,7 +2,7 @@
    sudut hampir siku, pemisah garis tipis, satu aksen hijau tua. */
 * { margin:0; padding:0; box-sizing:border-box; }
 body { font-family:-apple-system, "Segoe UI", Roboto, Arial, sans-serif; background:#fafafa; color:#222; }
-.mono { font-family:ui-monospace, "Cascadia Mono", Consolas, monospace; }
+.mono { font-family:ui-monospace, "Cascadia Mono", Consolas, monospace; overflow-wrap:anywhere; }
 .hidden { display:none !important; }
 .muted { color:#777; font-size:13px; }
 .err { color:#b02a37; font-size:14px; margin-top:8px; }
@@ -49,6 +49,7 @@ input, select, textarea { padding:9px 10px; border:1px solid #cfcfcf; border-rad
 .panel { background:#fff; border:1px solid #e3e3e3; border-radius:4px; padding:18px; margin-bottom:18px; }
 .form label { display:block; font-size:14px; margin:12px 0 5px; }
 .form label:first-child { margin-top:0; }
+.form .btn { margin-top:16px; }
 
 .table { width:100%; border-collapse:collapse; font-size:14px; }
 .table th, .table td { text-align:left; padding:9px 8px; border-bottom:1px solid #eee; vertical-align:top; }
@@ -85,4 +86,6 @@ input, select, textarea { padding:9px 10px; border:1px solid #cfcfcf; border-rad
   .app { flex-direction:column; }
   .sidebar { width:100%; border-right:none; border-bottom:1px solid #e3e3e3; }
   .main { padding:20px 16px; }
+  .table { font-size:13px; }
+  .table th, .table td { padding:8px 6px; }
 }
